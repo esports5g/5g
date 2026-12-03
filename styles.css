@@ -132,10 +132,10 @@ textarea { resize: vertical; }
 .lightbox img { max-width: min(90vw,1200px); max-height: 80vh; object-fit: contain; }
 
 /* Restrain red venue lighting while retaining the blue and violet highlights. */
-.home-page .gallery-mosaic img,
-.home-page .lightbox img {
+.home-page .gallery-mosaic img:not([src$="/5g-hero-arena.webp"]),
+.home-page .lightbox img:not([src$="/5g-hero-arena.webp"]) {
   filter: saturate(.8) contrast(1.035) brightness(1.025);
-  filter: url("/assets/venue-color.svg?v=2#venue") contrast(1.035) brightness(1.025);
+  filter: url("/assets/venue-color.svg?v=3#venue") contrast(1.035) brightness(1.025);
 }
 .lightbox .close { position: absolute; top: 12px; right: 12px; }
 .lightbox .nav { position: absolute; inset-inline: 12px; top: 50%; display: flex; justify-content: space-between; pointer-events: none; }

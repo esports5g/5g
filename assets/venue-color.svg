@@ -1,18 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <filter id="venue" color-interpolation-filters="sRGB">
-    <feColorMatrix in="SourceGraphic" type="saturate" values=".91" result="base"/>
-    <!-- Red relative to green and blue isolates warm lighting and magenta spill. -->
+    <feColorMatrix in="SourceGraphic" type="saturate" values=".87" result="muted"/>
+    <feComponentTransfer in="muted" result="base">
+      <feFuncR type="gamma" amplitude=".98" exponent=".91"/>
+      <feFuncG type="gamma" amplitude="1" exponent=".85"/>
+      <feFuncB type="gamma" amplitude="1" exponent=".89"/>
+    </feComponentTransfer>
+
+    <!-- Pull violet spill towards blue and cyan, with neutral surfaces protected. -->
     <feColorMatrix in="SourceGraphic" type="matrix" values="
       0 0 0 0 0
       0 0 0 0 0
       0 0 0 0 0
-      3.5 -3.1 -.4 0 -.04" result="warmMask"/>
+      .60 -2.35 1.75 0 -.14" result="violetMask"/>
     <feColorMatrix in="base" type="matrix" values="
-      .37 .44 .19 0 0
-      .16 .89 -.05 0 0
-      .41 -.28 .87 0 0
+      .54 .31 .15 0 0
+      .35 .48 .17 0 0
+      .03 .03 .94 0 0
       0 0 0 1 0" result="cool"/>
-    <feComposite in="cool" in2="warmMask" operator="in" result="recolored"/>
-    <feComposite in="recolored" in2="base" operator="over"/>
+    <feComposite in="cool" in2="violetMask" operator="in" result="blueLight"/>
+    <feComposite in="blueLight" in2="base" operator="over" result="balanced"/>
+
+    <!-- Retain warm fixtures and bring red-lit areas towards amber. -->
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      1.18 .44 -1.62 0 -.08" result="warmMask"/>
+    <feColorMatrix in="base" type="matrix" values="
+      .96 .04 0 0 0
+      .36 .62 .02 0 0
+      .035 .11 .855 0 0
+      0 0 0 1 0" result="warm"/>
+    <feComposite in="warm" in2="warmMask" operator="in" result="amberLight"/>
+    <feComposite in="amberLight" in2="balanced" operator="over"/>
   </filter>
 </svg>
