@@ -130,6 +130,14 @@ textarea { resize: vertical; }
 .lightbox { visibility: hidden; opacity: 0; position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: #0b1413ef; color: white; transition: opacity .18s ease; }
 .lightbox.active { visibility: visible; opacity: 1; }
 .lightbox img { max-width: min(90vw,1200px); max-height: 80vh; object-fit: contain; }
+
+/* Restrain red venue lighting while retaining the blue and violet highlights. */
+.home-page .new-stage-art img,
+.home-page .gallery-mosaic img,
+.home-page .lightbox img {
+  filter: saturate(.8) contrast(1.035) brightness(1.025);
+  filter: url("/assets/venue-color.svg#venue") contrast(1.035) brightness(1.025);
+}
 .lightbox .close { position: absolute; top: 12px; right: 12px; }
 .lightbox .nav { position: absolute; inset-inline: 12px; top: 50%; display: flex; justify-content: space-between; pointer-events: none; }
 .lightbox button { pointer-events: auto; min-width: 44px; min-height: 44px; border: 1px solid #c2d9d0; color: white; background: #142922; }
