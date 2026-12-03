@@ -132,7 +132,6 @@ textarea { resize: vertical; }
 .lightbox img { max-width: min(90vw,1200px); max-height: 80vh; object-fit: contain; }
 
 /* Restrain red venue lighting while retaining the blue and violet highlights. */
-.home-page .new-stage-art img,
 .home-page .gallery-mosaic img,
 .home-page .lightbox img {
   filter: saturate(.8) contrast(1.035) brightness(1.025);
