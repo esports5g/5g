@@ -281,8 +281,8 @@ input, textarea, select { color: var(--ink); background: #0b1426; border-color: 
 .new-stage-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
 .new-stage::after {
   position: absolute; inset: 0; z-index: -1; content: "";
-  background: linear-gradient(90deg,#0a142b 26%,#0a142bdb 37%,#0a142b22 57%,transparent 77%),
-    linear-gradient(0deg,#0a142b98,transparent 45%);
+  background: linear-gradient(90deg,#0a142b 29%,#0a142bf5 38%,#0a142b80 45%,#0a142b15 57%,transparent 70%),
+    linear-gradient(0deg,#0a142b25,transparent 26%);
 }
 .new-stage-inner { display: flex; align-items: center; min-height: clamp(525px,75svh,790px); }
 .new-stage-copy { width: min(48%,590px); padding-block: 46px; }
