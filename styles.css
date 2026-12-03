@@ -136,7 +136,7 @@ textarea { resize: vertical; }
 .home-page .gallery-mosaic img,
 .home-page .lightbox img {
   filter: saturate(.8) contrast(1.035) brightness(1.025);
-  filter: url("/assets/venue-color.svg#venue") contrast(1.035) brightness(1.025);
+  filter: url("/assets/venue-color.svg?v=2#venue") contrast(1.035) brightness(1.025);
 }
 .lightbox .close { position: absolute; top: 12px; right: 12px; }
 .lightbox .nav { position: absolute; inset-inline: 12px; top: 50%; display: flex; justify-content: space-between; pointer-events: none; }
