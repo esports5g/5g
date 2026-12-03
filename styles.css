@@ -736,6 +736,7 @@ body::before {
   opacity: 0;
 }
 .mascot-page .new-stage-art img { object-position: center 47%; }
+.home-page .new-stage-art img { filter: brightness(.97) sepia(.26) saturate(1.07); }
 @media (min-width: 1000px) {
   .mascot-page { --mascot-gutter: clamp(105px, 12vw, 184px); }
   .mascot-page main > .wrap,
